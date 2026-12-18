@@ -13,7 +13,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.powsybl.commons.report.ReportNodeDeserializer;
 import com.powsybl.commons.report.ReportNodeJsonModule;
 import com.powsybl.openreac.parameters.input.json.OpenReactJsonModule;
-import org.springframework.boot.web.client.RestClientCustomizer;
+import org.springframework.boot.restclient.RestClientCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.HttpMessageConverter;
@@ -34,15 +34,17 @@ public class RestClientConfig {
 
     @Bean
     public RestClientCustomizer restClientCustomizer() {
-        return restClientBuilder -> restClientBuilder.messageConverters(messageConverters -> {
-            //find and replace Jackson message converter with our own
-            for (int i = 0; i < messageConverters.size(); i++) {
-                final HttpMessageConverter<?> httpMessageConverter = messageConverters.get(i);
-                if (httpMessageConverter instanceof MappingJackson2HttpMessageConverter) {
-                    messageConverters.set(i, mappingJackson2HttpMessageConverter());
+        return restClientBuilder -> restClientBuilder.configureMessageConverters(convertersBuilder ->
+            convertersBuilder.configureMessageConvertersList(messageConverters -> {
+                //find and replace Jackson message converter with our own
+                for (int i = 0; i < messageConverters.size(); i++) {
+                    final HttpMessageConverter<?> httpMessageConverter = messageConverters.get(i);
+                    if (httpMessageConverter instanceof MappingJackson2HttpMessageConverter) {
+                        messageConverters.set(i, mappingJackson2HttpMessageConverter());
+                    }
                 }
-            }
-        });
+            })
+        );
     }
 
     private MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter() {
