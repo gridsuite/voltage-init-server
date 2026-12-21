@@ -177,7 +177,8 @@ class VoltageInitControllerTest {
     private VoltageInitResultService voltageInitResultService;
 
     private OpenReacResult buildOpenReacResult() {
-        OpenReacAmplIOFiles openReacAmplIOFiles = new OpenReacAmplIOFiles(openReacParameters, null, network, false, ReportNode.NO_OP);
+        OpenReacAmplIOFiles openReacAmplIOFiles = new OpenReacAmplIOFiles(openReacParameters, null, network,
+            network.getGenerator("GEN").getTerminal().getBusView().getBus().getId(), false, ReportNode.NO_OP);
 
         GeneratorModification.Modifs m1 = new GeneratorModification.Modifs();
         m1.setTargetV(228.);
@@ -209,7 +210,8 @@ class VoltageInitControllerTest {
     }
 
     private OpenReacResult buildNokOpenReacResult() {
-        OpenReacAmplIOFiles openReacAmplIOFiles = new OpenReacAmplIOFiles(openReacParameters, null, network, false, ReportNode.NO_OP);
+        OpenReacAmplIOFiles openReacAmplIOFiles = new OpenReacAmplIOFiles(openReacParameters, null, network,
+            network.getGenerator("GEN").getTerminal().getBusView().getBus().getId(), false, ReportNode.NO_OP);
         openReacResult = new OpenReacResult(OpenReacStatus.NOT_OK, openReacAmplIOFiles, INDICATORS);
         return openReacResult;
     }
