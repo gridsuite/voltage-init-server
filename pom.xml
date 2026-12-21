@@ -56,8 +56,7 @@
         <maven.jib.version>3.5.1</maven.jib.version>
         <jib.from.image>powsybl/java:4.0.0</jib.from.image>
         <gridsuite-dependencies.version>52.1.0-SNAPSHOT</gridsuite-dependencies.version>
-        <powsybl-open-reac.version>0.19.1</powsybl-open-reac.version>
-        <powsybl-optimizer-commons.version>0.19.1</powsybl-optimizer-commons.version>
+        <powsybl-optimizer.version>0.19.1</powsybl-optimizer.version>
         <mockwebserver3.version>5.5.1</mockwebserver3.version>
         <liquibase-hibernate-package>org.gridsuite.voltageinit.server</liquibase-hibernate-package>
         <sonar.organization>gridsuite</sonar.organization>
